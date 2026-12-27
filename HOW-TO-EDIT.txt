@@ -1,0 +1,21 @@
+HOW TO EDIT THE WEBSITE (GitHub, about 2 minutes a day)
+
+Add a new lesson
+1. Open new-lessons.csv in your GitHub repository and click the pencil.
+2. Add one line at the bottom:
+   https://youtu.be/VIDEO-ID,"Episode: 1131 | Surah Al-Baqarah | verses: 1 - 5",2,B
+   The order is: YouTube link, title in quotes, surah number (0 for other talks), teacher code.
+3. Click Commit changes. The website updates in a few minutes.
+
+Teacher codes: B = Basheer Muhyiddeen, E = E. M. Muhammed Ameen, N = Nasar Abdulla Cherukara
+
+Change a teacher's name
+Edit teachers.csv the same way.
+
+Change a photo
+Upload a square photo into the photos folder using the same file name,
+or upload a new file and type its name in teachers.csv.
+
+Add a new teacher
+Add a line to teachers.csv with a new code, then use that code in new-lessons.csv:
+   A,Teacher Name,Name in Malayalam,photo.jpg
