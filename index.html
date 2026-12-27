@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aayath Darse Quran</title>
 <meta name="claude:search" content="A demo study website for the Aayath Darse Quran YouTube playlist. All 114 surahs appear as a star tile wall. Visitors find a surah or a verse such as 2:255, play its lessons inside the page, see its teacher in a framed photo, mark it as complete, keep notes and plan how long the full playlist will take. Blue and turquoise tile look.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17479e">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Darse Quran">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -19,8 +22,8 @@ button,.btn{min-height:44px;padding:9px 18px;border:1px solid var(--line);border
 .btn.red{background:#c9302c;border-color:#c9302c;color:#fff;font-weight:600}
 input,select,textarea{min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;width:100%}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.w{max-width:1240px;margin:auto;padding-inline:20px}
-header{background:var(--lapis);color:#fff}
+.w{max-width:1240px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+header{background:var(--lapis);color:#fff;padding-top:env(safe-area-inset-top)}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:12px}
 nav b{font:700 22px "El Messiri",serif;margin-right:auto}
 nav a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
@@ -50,7 +53,7 @@ section{padding-block:52px}
 .bar div{display:flex;align-items:center;gap:10px}.bar i{height:26px;background:#8fd8d6;flex:none}.bar.on i{background:#e2544a}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}
 .about p{margin-top:12px}
-footer{background:var(--turq);padding-block:26px}footer a{color:inherit}
+footer{background:var(--turq);padding-block:26px calc(26px + env(safe-area-inset-bottom))}footer a{color:inherit}
 dialog{width:min(640px,calc(100% - 24px));max-height:88dvh;border:0;border-radius:10px;padding:0;background:var(--bg);color:var(--ink);overflow:auto}
 dialog::backdrop{background:#0a1838b8}
 .top{background:var(--lapis);color:#fff;padding:20px;display:flex;gap:14px;justify-content:space-between;align-items:start}
@@ -72,12 +75,16 @@ dialog::backdrop{background:#0a1838b8}
 .who{display:flex;gap:18px;align-items:center;padding-left:8px}.who .fr{width:76px;padding:4px;flex:none;box-shadow:0 0 0 4px var(--lapis)}.who .fr>*{font-size:22px;border-width:2px}.who b{display:block;font:700 19px/1.2 "El Messiri",serif}
 .av{display:inline-flex;vertical-align:middle}.av span{width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px solid var(--link);background:var(--tile);color:#17479e;display:grid;place-items:center;font-size:13px;margin-right:4px}.av img{width:100%;height:100%;object-fit:cover}
 #list .av{margin-top:5px}#less button .av{margin-right:4px}#less small{color:var(--soft);font-size:14px;display:block}
+#tabs{display:none}#get ol{margin:6px 0 0;padding-left:22px}#get li{margin:6px 0}#get h3{font-size:21px}
+@media(max-width:900px){.app nav a{display:none}.app body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+.app #tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs a{display:grid;justify-items:center;gap:2px;padding:9px 0 7px;font-size:13px;color:var(--soft);text-decoration:none}#tabs a.on{color:var(--link);font-weight:600}#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}}
 [hidden]{display:none!important}
 @media(max-width:1000px){#wall{grid-template-columns:repeat(14,minmax(0,1fr))}}
 @media(max-width:720px){#wall{grid-template-columns:repeat(9,minmax(0,1fr))}.hero,.plan .w,.about{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:minmax(0,1fr)}section{padding-block:40px}nav b{width:100%}.hero{padding-block:14px 26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header><div class="w"><nav><b>Aayath Darse Quran</b><a href="#teachers">Teachers</a><a href="#surahs">Surahs</a><a href="#plan">Study plan</a><a href="#about">About</a></nav>
+<header id="home"><div class="w"><nav><b>Aayath Darse Quran</b><a href="#teachers">Teachers</a><a href="#surahs">Surahs</a><a href="#plan">Study plan</a><a href="#about">About</a><a href="#get" id="getapp" hidden>Get the app</a></nav>
 <div class="hero"><h1>Study the Quran, one surah at a time</h1><div><p>Find a surah, watch its lessons from the Aayath Darse Quran playlist, and mark it as complete when you finish.</p><div class="acts"><button class="btn red" id="next"></button><a class="btn" href="#surahs">See all surahs</a></div></div></div></div></header>
 <main>
 <div id="wall" aria-label="All 114 surahs"></div>
@@ -92,10 +99,15 @@ dialog::backdrop{background:#0a1838b8}
 <section id="about" style="padding-top:0"><div class="w about"><div><h2>How it works</h2><p>Every lesson plays here on the page, with the next lesson one tap away. Views still count for the original channel.</p></div><div><h2>Your progress is private</h2><p>Watched lessons, completed surahs and notes are saved only in this browser. There is no account. The videos themselves are played by YouTube.</p></div></div></section>
 </main>
 <footer><div class="w"><p>Unofficial demo made for the Aayath Darse Quran playlist. It is not run by the channel. Teacher names and photos come from the channel’s own video thumbnails. Surah names and verse counts come from the open quran-json dataset.</p></div></footer>
+<div id="tabs" role="navigation" aria-label="App sections"><a href="#home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="#teachers"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7"/></svg>Teachers</a><a href="#surahs"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Surahs</a><a href="#plan"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>Plan</a></div>
+<dialog id="get" aria-labelledby="gt"><div class="top"><h3 id="gt" style="font-size:28px">Get the free app</h3><button id="gx" style="color:var(--ink)">Close</button></div><div class="body"><p>It opens full screen from your home screen, like any other app. No app store is needed.</p><button class="btn red" id="inst" hidden>Install now</button>
+<div><h3>Android phone</h3><ol><li>Open this website in Chrome.</li><li>Tap the three dots at the top right.</li><li>Tap Add to Home screen, then Install.</li></ol></div>
+<div><h3>iPhone or iPad</h3><ol><li>Open this website in Safari.</li><li>Tap the Share button, the square with an arrow. It may be behind the three dots.</li><li>Scroll down and tap Add to Home Screen, then Add.</li></ol></div></div></dialog>
 <dialog id="dlg" aria-labelledby="dn"><div class="top"><div><h3 id="dn" style="font-size:30px"></h3><div id="dm"></div></div><div class="ar" id="da" lang="ar" dir="rtl"></div></div>
 <div class="body"><div id="who" style="display:grid;gap:14px"></div><button class="btn red" id="yt"></button><button id="mark"></button><div id="less"></div><label>My notes<textarea id="note" rows="3" placeholder="What I learned from this surah"></textarea></label><button id="close">Close</button></div></dialog>
 <dialog id="player" aria-labelledby="pt"><div class="top"><div><h3 id="pt" style="font-size:24px"></h3><div id="pw" style="margin-top:8px"></div></div><button id="px">Close</button></div>
 <div id="screen"></div><div class="ctl"><button id="prev">Previous lesson</button><button id="read"></button><button id="fwd" class="btn red">Next lesson</button></div></dialog>
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installAsk=e})</script>
 <script>
 (async()=>{
 const PLAYLIST='PLEt69Fp-lWCKIzT5M3gDFHUMgCtbjW1Fd', csv=t=>{const R=[];let r=[],c='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+=x;i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===','){r.push(c.trim());c=''}else if(x==='\n'){r.push(c.trim());R.push(r);r=[];c=''}else if(x!=='\r')c+=x}if(c||r.length){r.push(c.trim());R.push(r)}return R.slice(1).filter(r=>r.some(Boolean))};
@@ -169,6 +181,7 @@ function stop(){clearInterval(ping);frameEl=null;$('screen').textContent=''}
 function play(l,L){stop();now=l;line=L;$('pt').textContent=l[1];const t=T.find(t=>t.code===l[5]);$('pw').replaceChildren(...(t?[avs([t]),' '+t.name]:[]));ctl();
   if(!$('player').open)$('player').showModal();
   if(!canPlay){say(el('h3','The video plays here on your live website'),el('p','This private preview cannot play YouTube videos inside the page.'));return}
+  if(!navigator.onLine){say(el('h3','You are offline'),el('p','Connect to the internet to watch this lesson. Your progress and notes still work.'));return}
   const f=document.createElement('iframe');f.title=l[1];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
   f.src=YT+'/embed/'+l[0]+'?'+new URLSearchParams({autoplay:1,playsinline:1,rel:0,enablejsapi:1,origin:location.origin});
   f.onload=()=>{let k=0;clearInterval(ping);ping=setInterval(()=>{if(frameEl!==f||k++>20)return clearInterval(ping);for(const m of[{event:'listening'},{event:'command',func:'addEventListener',args:['onStateChange']},{event:'command',func:'addEventListener',args:['onError']}])f.contentWindow?.postMessage(JSON.stringify({...m,id:1,channel:'widget'}),YT)},500)};
@@ -180,6 +193,17 @@ addEventListener('message',e=>{if(e.origin!==YT||!frameEl||e.source!==frameEl.co
   if(m.event==='onError'){const a=el('a','Open this one on YouTube');a.href=url(now);a.target='_blank';a.rel='noopener';stop();say(el('h3','This video cannot play here'),a)}});
 $('prev').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);$('read').onclick=()=>setRead(!st.seen[now[0]]);$('px').onclick=()=>$('player').close();
 $('player').addEventListener('close',()=>{stop();if($('dlg').open){const y=$('less').scrollTop;open(cur);$('less').scrollTop=y}});
+// Installable app: full-screen mode, install button and offline copy of the pages.
+const web=canPlay&&!/claude/.test(location.hostname),inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+document.documentElement.classList.toggle('app',inApp);$('getapp').hidden=inApp||!web;
+if(web&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let ask=window.installAsk||null;const showAsk=()=>{$('inst').hidden=!ask};showAsk();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;showAsk()});
+addEventListener('appinstalled',()=>{ask=null;showAsk();$('getapp').hidden=true;$('get').close()});
+$('inst').onclick=async()=>{const a=ask;ask=null;showAsk();await a?.prompt()};
+$('getapp').onclick=e=>{e.preventDefault();$('get').showModal()};$('gx').onclick=()=>$('get').close();
+const tabs=[...$('tabs').children],tabbing=()=>{let on=tabs[0];for(const a of tabs)if($(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4&&a!==tabs[0])on=a;for(const a of tabs)a.classList.toggle('on',a===on)};
+if(inApp)addEventListener('scroll',tabbing,{passive:true});
 const mark=()=>($('mark').classList.toggle('ok',!!st.done[cur]),$('mark').textContent=st.done[cur]?'Completed. Mark as unread':'Mark as complete');
 $('wall').innerHTML=S.map(s=>`<button data-s="${s[0]}" aria-label="${s[0]}, ${s[2]}" title="${s[2]}">${s[0]}</button>`).join('');
 const fill=()=>{for(const i of $('wall').querySelectorAll('i'))i.remove();const c=getComputedStyle($('wall')).gridTemplateColumns.split(' ').length;$('wall').insertAdjacentHTML('beforeend','<i></i>'.repeat((c-114%c)%c))};
