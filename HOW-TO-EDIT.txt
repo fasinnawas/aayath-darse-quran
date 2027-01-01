@@ -1,13 +1,21 @@
-HOW TO EDIT THE WEBSITE (GitHub, about 2 minutes a day)
+HOW TO EDIT THE WEBSITE
 
-Add a new lesson
+New classes are added by themselves
+GitHub checks the YouTube channel every hour and adds new classes to new-lessons.csv.
+To check at once: Actions > Add new classes from YouTube > Run workflow.
+If a class shows no teacher, the name on its thumbnail is new or printed differently.
+Type the teacher code at the end of its line in new-lessons.csv.
+You can correct or delete any line. The hourly check will not undo it.
+
+Add a lesson by hand
 1. Open new-lessons.csv in your GitHub repository and click the pencil.
 2. Add one line at the bottom:
    https://youtu.be/VIDEO-ID,"Episode: 1131 | Surah Al-Baqarah | verses: 1 - 5",2,B
    The order is: YouTube link, title in quotes, surah number (0 for other talks), teacher code.
 3. Click Commit changes. The website updates in a few minutes.
 
-Teacher codes: B = Basheer Muhyiddeen, E = E. M. Muhammed Ameen, N = Nasar Abdulla Cherukara
+Teacher codes: B = Basheer Muhyiddeen, E = E. M. Muhammed Ameen, N = Nasar Abdulla Cherukara,
+V = Dr. Abdul Vasih, S = Busharudheen Sharqi, K = K. M. Ashraf
 
 Change a teacher's name
 Edit teachers.csv the same way.

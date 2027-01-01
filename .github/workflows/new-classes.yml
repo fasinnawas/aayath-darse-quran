@@ -1,0 +1,29 @@
+name: Add new classes from YouTube
+on:
+  schedule:
+    - cron: "23 * * * *" # every hour
+  workflow_dispatch: # the "Run workflow" button
+permissions:
+  contents: write
+  pages: write
+concurrency: new-classes
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python tools/add_new_classes.py
+      - name: Save and update the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add new-lessons.csv tools/seen.txt
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add new classes from YouTube"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "GitHub updates the website by itself"
